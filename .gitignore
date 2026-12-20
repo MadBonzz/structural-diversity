@@ -4,6 +4,10 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/tools/
+/tools/*
+!/tools/export_study.py
+!/tools/README.md
 
 # Keep credentials, generated data and machine state out of source control.
 .env
