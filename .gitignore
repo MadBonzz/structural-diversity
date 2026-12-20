@@ -1,0 +1,16 @@
+# This project also lives alongside research data.
+# New top-level files and directories need explicit review before inclusion.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+
+# Keep credentials, generated data and machine state out of source control.
+.env
+.env.*
+*.pem
+*.key
+.venv*/
+__pycache__/
+*.py[cod]
+node_modules/
