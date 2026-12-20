@@ -1,0 +1,364 @@
+{
+ "wave": "code_study",
+ "source_hashes": {
+  "references.json": "20a31b2426d0ef1451542d9e8a85c75a38f00069404f440aa8369cad5d72b7a5",
+  "ratings/transfer.json": "77dbae35b63ded552a518b802228e078fea31b723f88074e704dfa2bc262c1dc",
+  "results/rating_order.json": "99376cb8b2b088b7a7fc688533ab5b4097432466ad1de1e68b036fe34ab7accd",
+  "results/transition_ratings.csv": "744865f078a95f8d3c8fa45098e5b8a9c585a58b30a0974d8c81a41fd2a542c1",
+  "results/Q_snapshots.csv": "22165d8361d2312534dfeaac7f8f3a039b7ce25a25418bc43321ca30ffaa0989",
+  "results/Q_transitions.csv": "3f2ee9f224623885ef46f52a69a2f3c2b9f2ae4f066c13257f9cbf095846f58d",
+  "results/attrition.csv": "0eb53c960add90a7cf07de187f08c840de27398affbb2ed0fd86bc6b5f46441c"
+ },
+ "passed_transfer": false,
+ "estimates": [
+  {
+   "provider": "groq",
+   "subset": "pair",
+   "included": {
+    "Q01": [
+     1
+    ],
+    "Q02": [
+     2
+    ],
+    "Q04": [
+     2
+    ],
+    "Q05": [
+     2
+    ],
+    "Q08": [
+     1,
+     2
+    ],
+    "Q09": [
+     2
+    ],
+    "Q10": [
+     1,
+     2
+    ],
+    "Q12": [
+     1,
+     2
+    ],
+    "Q13": [
+     1,
+     2
+    ],
+    "Q15": [
+     1,
+     2
+    ],
+    "Q17": [
+     1,
+     2
+    ],
+    "Q19": [
+     1
+    ],
+    "Q20": [
+     2
+    ]
+   },
+   "repos": 13,
+   "blocks": 9,
+   "complete_runs": 19,
+   "rq4": {
+    "historical": 0.21619183285849955,
+    "model": 0.18233024691358027,
+    "delta": 0.03386158594491928,
+    "interval": [
+     -0.008393196532999157,
+     0.08744399599767733
+    ],
+    "valid_bootstrap": 2000,
+    "repository_pairs": 78,
+    "missing_pairs": 0,
+    "p": 0.13671875,
+    "swaps": 512,
+    "holm_p": 0.546875
+   },
+   "rq5": {
+    "judge": {
+     "accuracy": 0.5769230769230769,
+     "human_recall": 0.38461538461538464,
+     "model_recall": 0.7692307692307693,
+     "paired_ranking": 0.5384615384615384,
+     "interval_fixed_predictions": [
+      0.5,
+      0.6666666666666666
+     ],
+     "p": 0.265625,
+     "swaps": 512,
+     "holm_p": 0.796875
+    },
+    "size": {
+     "accuracy": 0.46153846153846156,
+     "human_recall": 0.46153846153846156,
+     "model_recall": 0.46153846153846156,
+     "paired_ranking": 0.5384615384615384,
+     "interval_fixed_predictions": [
+      0.35,
+      0.5
+     ]
+    },
+    "final": {
+     "accuracy": 0.5769230769230769,
+     "human_recall": 0.6153846153846154,
+     "model_recall": 0.5384615384615384,
+     "paired_ranking": 0.7692307692307693,
+     "interval_fixed_predictions": [
+      0.3333333333333333,
+      0.717391304347826
+     ]
+    },
+    "changes": {
+     "accuracy": 0.5769230769230769,
+     "human_recall": 0.6923076923076923,
+     "model_recall": 0.46153846153846156,
+     "paired_ranking": 0.5384615384615384,
+     "interval_fixed_predictions": [
+      0.4,
+      0.6923076923076923
+     ]
+    }
+   }
+  },
+  {
+   "provider": "groq",
+   "subset": "first",
+   "included": {
+    "Q01": [
+     1
+    ],
+    "Q08": [
+     1
+    ],
+    "Q10": [
+     1
+    ],
+    "Q12": [
+     1
+    ],
+    "Q13": [
+     1
+    ],
+    "Q15": [
+     1
+    ],
+    "Q17": [
+     1
+    ],
+    "Q19": [
+     1
+    ]
+   },
+   "repos": 8,
+   "blocks": 5,
+   "complete_runs": 8,
+   "rq4": {
+    "historical": 0.2136574074074074,
+    "model": 0.17495039682539687,
+    "delta": 0.038707010582010586,
+    "interval": [
+     -0.022569444444444448,
+     0.1600694444444445
+    ],
+    "valid_bootstrap": 1996,
+    "repository_pairs": 28,
+    "missing_pairs": 0,
+    "p": 0.5,
+    "swaps": 32
+   },
+   "rq5": {
+    "judge": {
+     "accuracy": 0.625,
+     "human_recall": 0.5,
+     "model_recall": 0.75,
+     "paired_ranking": 0.625,
+     "interval_fixed_predictions": [
+      0.5,
+      0.8
+     ]
+    },
+    "size": {
+     "accuracy": 0.625,
+     "human_recall": 0.5,
+     "model_recall": 0.75,
+     "paired_ranking": 0.75,
+     "interval_fixed_predictions": [
+      0.5,
+      0.9
+     ]
+    },
+    "final": {
+     "accuracy": 0.8125,
+     "human_recall": 0.875,
+     "model_recall": 0.75,
+     "paired_ranking": 1.0,
+     "interval_fixed_predictions": [
+      0.6,
+      0.9375
+     ]
+    },
+    "changes": {
+     "accuracy": 0.5625,
+     "human_recall": 0.5,
+     "model_recall": 0.625,
+     "paired_ranking": 0.625,
+     "interval_fixed_predictions": [
+      0.5,
+      0.8
+     ]
+    }
+   }
+  },
+  {
+   "provider": "groq",
+   "subset": "common",
+   "included": {},
+   "repos": 0,
+   "blocks": 0,
+   "complete_runs": 0,
+   "status": "fewer than two independent blocks"
+  },
+  {
+   "provider": "groq",
+   "subset": "similar_size",
+   "included": {
+    "Q02": [
+     2
+    ],
+    "Q09": [
+     2
+    ],
+    "Q10": [
+     1,
+     2
+    ],
+    "Q13": [
+     1,
+     2
+    ],
+    "Q17": [
+     1,
+     2
+    ]
+   },
+   "repos": 5,
+   "blocks": 4,
+   "complete_runs": 8,
+   "rq4": {
+    "historical": 0.2866666666666666,
+    "model": 0.21527777777777776,
+    "delta": 0.07138888888888888,
+    "interval": [
+     0.05987654320987653,
+     0.12583333333333332
+    ],
+    "valid_bootstrap": 1977,
+    "repository_pairs": 10,
+    "missing_pairs": 0,
+    "p": 0.125,
+    "swaps": 16
+   },
+   "rq5": {
+    "judge": {
+     "accuracy": 0.5,
+     "human_recall": 0.0,
+     "model_recall": 1.0,
+     "paired_ranking": 0.2,
+     "interval_fixed_predictions": [
+      0.5,
+      0.5
+     ]
+    },
+    "size": {
+     "accuracy": 0.4,
+     "human_recall": 0.2,
+     "model_recall": 0.6,
+     "paired_ranking": 0.4,
+     "interval_fixed_predictions": [
+      0.2857142857142857,
+      0.5
+     ]
+    },
+    "final": {
+     "accuracy": 0.7,
+     "human_recall": 0.8,
+     "model_recall": 0.6,
+     "paired_ranking": 0.6,
+     "interval_fixed_predictions": [
+      0.5,
+      0.875
+     ]
+    },
+    "changes": {
+     "accuracy": 0.6,
+     "human_recall": 0.8,
+     "model_recall": 0.4,
+     "paired_ranking": 0.6,
+     "interval_fixed_predictions": [
+      0.25,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "provider": "groq",
+   "subset": "multi",
+   "included": {},
+   "repos": 0,
+   "blocks": 0,
+   "complete_runs": 0,
+   "status": "fewer than two independent blocks"
+  },
+  {
+   "provider": "cohere",
+   "subset": "pair",
+   "included": {},
+   "repos": 0,
+   "blocks": 0,
+   "complete_runs": 0,
+   "status": "fewer than two independent blocks"
+  },
+  {
+   "provider": "cohere",
+   "subset": "first",
+   "included": {},
+   "repos": 0,
+   "blocks": 0,
+   "complete_runs": 0,
+   "status": "fewer than two independent blocks"
+  },
+  {
+   "provider": "cohere",
+   "subset": "common",
+   "included": {},
+   "repos": 0,
+   "blocks": 0,
+   "complete_runs": 0,
+   "status": "fewer than two independent blocks"
+  },
+  {
+   "provider": "cohere",
+   "subset": "similar_size",
+   "included": {},
+   "repos": 0,
+   "blocks": 0,
+   "complete_runs": 0,
+   "status": "fewer than two independent blocks"
+  },
+  {
+   "provider": "cohere",
+   "subset": "multi",
+   "included": {},
+   "repos": 0,
+   "blocks": 0,
+   "complete_runs": 0,
+   "status": "fewer than two independent blocks"
+  }
+ ]
+}

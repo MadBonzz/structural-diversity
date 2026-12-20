@@ -30,3 +30,14 @@ Only three repositories supplied qualifying Cohere trajectories. Functional attr
 ## Research data
 
 The public repository excludes credentials, original texts, raw model responses, private run logs, third-party source checkouts and model weights. Reproducing the complete experiments requires the corresponding local data and provider access.
+
+## Files
+
+- [Writing analysis protocol](docs/breadth_rq1_rq3.md)
+- [Matched writing results](breadth_pilot/research/analyze_2026-12-20T02-05-48/report.md)
+- [Writing judge calibration](analysis_exploration_360/calibration_author30_v2/calibration_report.md)
+- [Code study design](code_study/design.md)
+- [Initial code study](code_repos/estimates/code_study/REPORT.md)
+- [Expanded repository study](code_repos/estimates/code_repos/REPORT.md)
+- [RQ1–RQ3 analysis](scripts/breadth_rqs.py)
+- [Repository study runner](code_repos/study.py)

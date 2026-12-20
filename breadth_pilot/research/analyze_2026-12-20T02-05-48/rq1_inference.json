@@ -1,0 +1,310 @@
+[
+  {
+    "family": "structure",
+    "language": "Pooled",
+    "model": "groq",
+    "authors": 30,
+    "positive": 29,
+    "works": 523,
+    "mean_pp": 5.7007116723306215,
+    "sd_pp": 2.691293506359976,
+    "p": 3.725290298461914e-09,
+    "holm_8_structure": 2.9802322387695312e-08,
+    "holm_16_all": 5.960464477539063e-08,
+    "human_mean_pct": 49.37671123100192,
+    "model_mean_pct": 43.67599955867131,
+    "ci95_pp": [
+      4.6424633595971985,
+      6.790034670340329
+    ]
+  },
+  {
+    "family": "structure",
+    "language": "Pooled",
+    "model": "cohere",
+    "authors": 30,
+    "positive": 29,
+    "works": 523,
+    "mean_pp": 7.103756594490642,
+    "sd_pp": 3.033248705301587,
+    "p": 3.725290298461914e-09,
+    "holm_8_structure": 2.9802322387695312e-08,
+    "holm_16_all": 5.960464477539063e-08,
+    "human_mean_pct": 49.37671123100192,
+    "model_mean_pct": 42.272954636511294,
+    "ci95_pp": [
+      6.027031828174984,
+      8.199159155579785
+    ]
+  },
+  {
+    "family": "structure",
+    "language": "English",
+    "model": "groq",
+    "authors": 10,
+    "positive": 10,
+    "works": 175,
+    "mean_pp": 6.476348867823189,
+    "sd_pp": 2.716025554814165,
+    "p": 0.001953125,
+    "holm_8_structure": 0.01171875,
+    "holm_12_language": 0.0234375,
+    "holm_16_all": 0.02734375,
+    "human_mean_pct": 46.55290512310038,
+    "model_mean_pct": 40.0765562552772,
+    "ci95_pp": [
+      4.635844742623344,
+      8.39636990087824
+    ]
+  },
+  {
+    "family": "structure",
+    "language": "English",
+    "model": "cohere",
+    "authors": 10,
+    "positive": 9,
+    "works": 175,
+    "mean_pp": 6.6820512104323795,
+    "sd_pp": 3.536237076214567,
+    "p": 0.00390625,
+    "holm_8_structure": 0.01171875,
+    "holm_12_language": 0.03125,
+    "holm_16_all": 0.0390625,
+    "human_mean_pct": 46.55290512310038,
+    "model_mean_pct": 39.870853912668,
+    "ci95_pp": [
+      4.97435782250362,
+      8.425514497208225
+    ]
+  },
+  {
+    "family": "structure",
+    "language": "French",
+    "model": "groq",
+    "authors": 10,
+    "positive": 9,
+    "works": 172,
+    "mean_pp": 5.153420091208661,
+    "sd_pp": 3.7125692101754453,
+    "p": 0.00390625,
+    "holm_8_structure": 0.01171875,
+    "holm_12_language": 0.03125,
+    "holm_16_all": 0.0390625,
+    "human_mean_pct": 50.81713466155102,
+    "model_mean_pct": 45.66371457034237,
+    "ci95_pp": [
+      2.8009317020043563,
+      7.584282238602795
+    ]
+  },
+  {
+    "family": "structure",
+    "language": "French",
+    "model": "cohere",
+    "authors": 10,
+    "positive": 10,
+    "works": 172,
+    "mean_pp": 7.876028599829108,
+    "sd_pp": 3.379239873645009,
+    "p": 0.001953125,
+    "holm_8_structure": 0.01171875,
+    "holm_12_language": 0.0234375,
+    "holm_16_all": 0.02734375,
+    "human_mean_pct": 50.81713466155102,
+    "model_mean_pct": 42.94110606172192,
+    "ci95_pp": [
+      5.518524581648218,
+      10.179426243307233
+    ]
+  },
+  {
+    "family": "structure",
+    "language": "Chinese",
+    "model": "groq",
+    "authors": 10,
+    "positive": 10,
+    "works": 176,
+    "mean_pp": 5.472366057960016,
+    "sd_pp": 1.0581035581097482,
+    "p": 0.001953125,
+    "holm_8_structure": 0.01171875,
+    "holm_12_language": 0.0234375,
+    "holm_16_all": 0.02734375,
+    "human_mean_pct": 50.76009390835439,
+    "model_mean_pct": 45.287727850394376,
+    "ci95_pp": [
+      4.394941474432805,
+      6.555172701531083
+    ]
+  },
+  {
+    "family": "structure",
+    "language": "Chinese",
+    "model": "cohere",
+    "authors": 10,
+    "positive": 10,
+    "works": 176,
+    "mean_pp": 6.7531899732104375,
+    "sd_pp": 2.1737795074086077,
+    "p": 0.001953125,
+    "holm_8_structure": 0.01171875,
+    "holm_12_language": 0.0234375,
+    "holm_16_all": 0.02734375,
+    "human_mean_pct": 50.76009390835439,
+    "model_mean_pct": 44.00690393514395,
+    "ci95_pp": [
+      5.283710071707935,
+      8.274385227142949
+    ]
+  },
+  {
+    "family": "style",
+    "language": "Pooled",
+    "model": "groq",
+    "authors": 30,
+    "positive": 19,
+    "works": 523,
+    "mean_pp": 2.4423121477055014,
+    "sd_pp": 5.58827040534503,
+    "p": 0.023420000448822975,
+    "holm_16_all": 0.1873600035905838,
+    "human_mean_pct": 30.553835043068123,
+    "model_mean_pct": 28.111522895362615,
+    "ci95_pp": [
+      0.6351979302295551,
+      4.201972161312267
+    ]
+  },
+  {
+    "family": "style",
+    "language": "Pooled",
+    "model": "cohere",
+    "authors": 30,
+    "positive": 16,
+    "works": 523,
+    "mean_pp": 0.9753230423485071,
+    "sd_pp": 5.656663794631706,
+    "p": 0.3507441207766533,
+    "holm_16_all": 1.0,
+    "human_mean_pct": 30.553835043068123,
+    "model_mean_pct": 29.57851200071961,
+    "ci95_pp": [
+      -0.9691328550577077,
+      2.853114161073546
+    ]
+  },
+  {
+    "family": "style",
+    "language": "English",
+    "model": "groq",
+    "authors": 10,
+    "positive": 8,
+    "works": 175,
+    "mean_pp": 4.702854531009903,
+    "sd_pp": 5.221944602793099,
+    "p": 0.0234375,
+    "holm_12_language": 0.140625,
+    "holm_16_all": 0.1873600035905838,
+    "human_mean_pct": 31.715793504421185,
+    "model_mean_pct": 27.012938973411273,
+    "ci95_pp": [
+      1.8782397978689223,
+      7.502624621159998
+    ]
+  },
+  {
+    "family": "style",
+    "language": "English",
+    "model": "cohere",
+    "authors": 10,
+    "positive": 7,
+    "works": 175,
+    "mean_pp": 1.75051414973296,
+    "sd_pp": 5.211497459658876,
+    "p": 0.302734375,
+    "holm_12_language": 1.0,
+    "holm_16_all": 1.0,
+    "human_mean_pct": 31.715793504421185,
+    "model_mean_pct": 29.96527935468822,
+    "ci95_pp": [
+      -1.209642883834878,
+      5.126751984518895
+    ]
+  },
+  {
+    "family": "style",
+    "language": "French",
+    "model": "groq",
+    "authors": 10,
+    "positive": 5,
+    "works": 172,
+    "mean_pp": 0.9536660849570305,
+    "sd_pp": 6.117282710668123,
+    "p": 0.650390625,
+    "holm_12_language": 1.0,
+    "holm_16_all": 1.0,
+    "human_mean_pct": 27.738795232495267,
+    "model_mean_pct": 26.785129147538235,
+    "ci95_pp": [
+      -2.1067783366886648,
+      4.114954844805232
+    ]
+  },
+  {
+    "family": "style",
+    "language": "French",
+    "model": "cohere",
+    "authors": 10,
+    "positive": 5,
+    "works": 172,
+    "mean_pp": 0.6119833898471639,
+    "sd_pp": 6.062148775316013,
+    "p": 0.744140625,
+    "holm_12_language": 1.0,
+    "holm_16_all": 1.0,
+    "human_mean_pct": 27.738795232495267,
+    "model_mean_pct": 27.126811842648102,
+    "ci95_pp": [
+      -2.8793664582455,
+      3.6451709284280014
+    ]
+  },
+  {
+    "family": "style",
+    "language": "Chinese",
+    "model": "groq",
+    "authors": 10,
+    "positive": 6,
+    "works": 176,
+    "mean_pp": 1.67041582714957,
+    "sd_pp": 5.209031791429272,
+    "p": 0.380859375,
+    "holm_12_language": 1.0,
+    "holm_16_all": 1.0,
+    "human_mean_pct": 32.2069163922879,
+    "model_mean_pct": 30.53650056513833,
+    "ci95_pp": [
+      -1.467838044620192,
+      4.858542351269028
+    ]
+  },
+  {
+    "family": "style",
+    "language": "Chinese",
+    "model": "cohere",
+    "authors": 10,
+    "positive": 4,
+    "works": 176,
+    "mean_pp": 0.5634715874653968,
+    "sd_pp": 6.179965350452851,
+    "p": 0.78515625,
+    "holm_12_language": 1.0,
+    "holm_16_all": 1.0,
+    "human_mean_pct": 32.2069163922879,
+    "model_mean_pct": 31.6434448048225,
+    "ci95_pp": [
+      -2.91375863375263,
+      3.9674387833612546
+    ]
+  }
+]
