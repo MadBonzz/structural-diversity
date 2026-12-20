@@ -1,8 +1,7 @@
-"""Export the public files from a local study workspace into a clean clone.
+"""Publish selected files from the recovered writing and code study.
 
-Run from the recovered project with a fresh clone of this repository in
-archives/structural-diversity. Nothing is changed in the source dataset.
-Use --push to publish the checked snapshot to main via a normal fast-forward.
+Use --in-place for the initial import from the original project folder.
+With no flags, stage a preview in a separate clone for manual review.
 """
 from __future__ import annotations
 
@@ -195,10 +194,10 @@ def preview(src: Path, include_pdf: bool):
     before = staged_blobs()
     if "scripts/breadth_pilot.py" in before:
         raise SystemExit("The study has already been imported. Edit tracked files normally.")
-    if src == DEST or not all((src / p).is_file() for p in (
+    if not all((src / p).is_file() for p in (
         "scripts/breadth_pilot.py", "scripts/breadth_rqs.py", "code_repos/study.py"
     )):
-        raise SystemExit("Run this from the original research folder, with a separate clone.")
+        raise SystemExit("Run this from the recovered study folder.")
     payload = prepare(src, include_pdf)
     if not any(p.startswith("scripts/") and p.endswith(".py") for p in payload) or not any(
         p.startswith("code_repos/") and p.endswith(".py") for p in payload
@@ -209,11 +208,12 @@ def preview(src: Path, include_pdf: bool):
     guide = (DEST / "README.md").read_text(encoding="utf-8").rstrip() + "\n\n## Files\n\n"
     guide += "".join(f"- [{title}]({name})\n" for name, title in links.items() if name in payload)
     payload["README.md"] = guide.encode("utf-8")
-    for path in payload:
+    to_write = {"README.md": payload["README.md"]} if src == DEST else payload
+    for path in to_write:
         target = DEST / path
         if target.resolve() != target or (path != "README.md" and target.exists()):
             raise SystemExit(f"Refusing to replace an existing path in the clone: {path}")
-    for path, data in payload.items():
+    for path, data in to_write.items():
         target = DEST / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
@@ -230,8 +230,9 @@ def preview(src: Path, include_pdf: bool):
     marker = {"base": git("rev-parse", "HEAD"), "tree": git("write-tree")}
     (DEST / ".study-preview.json").write_text(json.dumps(marker), encoding="utf-8")
     print(git("diff", "--cached", "--stat=100"))
-    print(f"\nVerified {len(paths)} files, including README. The original workspace is unchanged.")
-    print("Review the staged files in the clone before using --push.")
+    print(f"\nVerified {len(paths)} files, including README.")
+    if src != DEST:
+        print("Review the staged files in the clone before using --push.")
 
 
 def publish():
@@ -257,17 +258,103 @@ def publish():
     print(f"Verified {REMOTE}/commit/{head}")
 
 
+BOOTSTRAP = {".gitignore", ".gitattributes", "README.md", "tools/README.md", "tools/export_study.py"}
+
+
+def check_origin():
+    for flags in [(), ("--push",)]:
+        if git("remote", "get-url", *flags, "--all", "origin").removesuffix(".git") != REMOTE:
+            raise SystemExit("Expected the HTTPS origin for MadBonzz/structural-diversity.")
+
+
+def attach_workspace():
+    """Attach an uncommitted workspace to the public project without checking out over data."""
+    if not all((DEST / name).is_file() for name in (
+        "scripts/breadth_pilot.py", "scripts/breadth_rqs.py", "code_repos/study.py"
+    )):
+        raise SystemExit("Run this from the recovered study folder.")
+    if not (DEST / ".git").exists():
+        git("init", "-b", "main")
+    if Path(git("rev-parse", "--show-toplevel")).resolve() != DEST:
+        raise SystemExit("Git is pointing to a different working directory.")
+    if "origin" not in git("remote").splitlines():
+        git("remote", "add", "origin", REMOTE + ".git")
+    check_origin()
+    if (DEST / ".study-preview.json").is_file():
+        if git("branch", "--show-current") != "main":
+            raise SystemExit("The staged preview belongs on main.")
+        publish()
+        return
+
+    git("fetch", "--no-tags", "origin", "refs/heads/main:refs/remotes/origin/main")
+    base = git("rev-parse", "origin/main")
+    names = set(git("ls-tree", "-r", "--name-only", base).splitlines())
+    if names != BOOTSTRAP:
+        raise SystemExit("The remote already contains other files. No workspace files were changed.")
+    refs = git("for-each-ref", "--format=%(refname) %(objectname)", "refs/heads").splitlines()
+    if refs:
+        if refs != ["refs/heads/main " + base] or git("branch", "--show-current") != "main":
+            raise SystemExit("Existing local history detected. No local branch will be replaced.")
+        if git("status", "--porcelain", "--untracked-files=no"):
+            raise SystemExit("Preserving existing local changes. No files were replaced.")
+    else:
+        if git("ls-files", "-z"):
+            raise SystemExit("There are already staged files. The index has been left intact.")
+        incoming = {
+            name: subprocess.check_output(["git", "-C", str(DEST), "show", f"{base}:{name}"])
+            for name in names
+        }
+        if incoming["tools/export_study.py"] != Path(__file__).read_bytes():
+            raise SystemExit("The remote exporter changed. Download the current version.")
+        for name, data in incoming.items():
+            dest = DEST / name
+            if dest.resolve() != dest or dest.is_symlink():
+                raise SystemExit(f"Cannot update a linked path: {name}")
+            if name != "README.md" and dest.exists() and dest.read_bytes() != data:
+                raise SystemExit(f"Preserving the existing {name}. No workspace files were changed.")
+        readme = DEST / "README.md"
+        if readme.exists() and readme.read_bytes() != incoming["README.md"]:
+            content = readme.read_bytes()
+            backup = DEST / "archives" / ("README-before-import-" + hashlib.sha256(content).hexdigest()[:16] + ".md")
+            if backup.resolve() != backup:
+                raise SystemExit("The README backup directory is a link.")
+            backup.parent.mkdir(exist_ok=True)
+            if not backup.exists():
+                with backup.open("xb") as stream:
+                    stream.write(content)
+            if backup.read_bytes() != content:
+                raise SystemExit("Could not verify the README backup.")
+            print("Original README saved in", backup)
+        for name, data in incoming.items():
+            dest = DEST / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            if not dest.exists() or dest.read_bytes() != data:
+                dest.write_bytes(data)
+        git("symbolic-ref", "HEAD", "refs/heads/main")
+        git("read-tree", base)
+        git("update-ref", "refs/heads/main", base, "0" * 40)
+    git("branch", "--set-upstream-to=origin/main", "main")
+    preview(DEST, False)
+    publish()
+
+
 def main():
+    global DEST
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--push", action="store_true", help="publish the previously staged preview")
     group.add_argument("--include-pdf", action="store_true", help="include the manually reviewed writing report")
+    group.add_argument("--in-place", action="store_true", help="prepare this workspace, commit and push to main")
     args = parser.parse_args()
+    if args.in_place:
+        DEST = Path.cwd().resolve()
+        attach_workspace()
+        return
+    if DEST == Path.cwd().resolve():
+        raise SystemExit("Use --in-place to publish directly from the recovered folder.")
     if Path(git("rev-parse", "--show-toplevel")).resolve() != DEST or git("branch", "--show-current") != "main":
         raise SystemExit("Use a separate clone on main.")
-    for flags in [(), ("--push",)]:
-        if git("remote", "get-url", *flags, "--all", "origin").removesuffix(".git") != REMOTE:
-            raise SystemExit("Expected the HTTPS clone of MadBonzz/structural-diversity.")
+    check_origin()
     if args.push:
         publish()
     else:

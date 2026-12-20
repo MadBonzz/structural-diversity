@@ -1,5 +1,15 @@
 # Publishing the recovered study
 
+## From the existing workspace
+
+Run the published `tools/export_study.py` with `--in-place` from the recovered project root. It initializes Git if needed, attaches the public origin, preserves the GitHub history, backs up the original README under `archives/`, and installs the repository settings. The importer accepts only the initial five files on the remote and refuses to replace unrelated history or staged work.
+
+It screens the selected source files and named aggregate results, shows omissions, checks the staged bytes, commits the import, pushes to main and compares the result with GitHub. No additional Git commands are required. Repeating the command after an interrupted push rechecks the staged snapshot.
+
+The original research files stay in place. The default import omits the PDF, private run data, credentials, nested checkouts, retired tools and caches. The script checks local credential values without printing them. Automated checks are limited. Use the preview workflow below for manual inspection before publication.
+
+## Optional preview in a separate directory
+
 The exporter reads the original project and stages a selection in a separate HTTPS clone. It leaves the recovered files in place. The clone is the working copy to use for Git going forward.
 
 In PowerShell, start in the directory containing `scripts\breadth_pilot.py` and `.venv-breadth`. Git and Python 3.10 or newer are required. The export uses the Python standard library.
